@@ -31,13 +31,22 @@ This page outlines planned features, improvements, and areas of development for 
 ### UI/UX
 
 - [ ] New icon
-- [ ] Settings window where user can enable compression set autoload template etc
+- [ ] Settings window where user can enable compression, set autoload template, etc.
+  - [ ] Default backup location selector
+  - [ ] Enable compression (.tar.gz)
+  - [ ] Compression level (`Fastest`, `Balanced`, `Maximum`)
+  - [ ] File size summary toggle
+  - [ ] Conflict resolution mode (`Prompt`, `Overwrite`, `Skip`, `Rename`)
+  - [ ] Autoload last used template
+  - [ ] Enable verbose logging (debug output)
+  - [ ] Check for updates at startup
 
 ### Technical
 
 - [ ] Cross-platform support (macOS/Linux) "fingers crossed i have motivation for this"
 - [ ] Plugin support for custom backup logic (e.g. browser profiles, game configs)
 - [ ] Built-in updater (check for new GitHub releases)
+- [ ] Optimize backup/restore performance
 
 ---
 
@@ -55,5 +64,3 @@ This page outlines planned features, improvements, and areas of development for 
 - [x] Template system for reusable backup sets
 - [x] Simple progression bar / loading spinner
 - [x] Lots more that i cba list here (:
-
----
