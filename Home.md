@@ -1,8 +1,8 @@
-# Welcome to the Konserve Wiki
+# Konserve Documentation
 
-This wiki provides technical documentation, usage guides, and developer notes for **Konserve**, a portable backup and restore tool for Windows.
+This wiki provides technical documentation and usage guides for **Konserve**, a Rust-based backup and restore tool with a GUI built using `eframe`.
 
-If you're looking for the high-level project overview, please refer to the [README](../blob/master/README.md).
+Konserve creates portable `.tar` archives of selected folders and files and supports full or partial restoration on any Windows system.
 
 ---
 
@@ -19,14 +19,15 @@ If you're looking for the high-level project overview, please refer to the [READ
 
 ---
 
-## What is Konserve?
+## Quick Overview
 
-Konserve is a backup utility that:
+- Select files/folders using the GUI
+- Backups are saved as `.tar` archives with UUID mapping
+- `fingerprint.txt` maps original paths to UUIDs
+- Restores support partial selection using a collapsible folder tree
+- Templates can be saved, loaded, and edited
+- Logs are printed via `println!()` (only visible if console output is enabled)
 
-- Saves files and folders to `.tar` archives
-- Stores original paths in a `fingerprint.txt` file
-- Allows full or partial restoration on any machine
-- Works without installation (fully portable)
+---
 
-Konserve is designed for quick backups during clean installs or system migrations, and supports minimal technical overhead.
-
+Refer to the pages above for in-depth documentation.
