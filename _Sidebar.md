@@ -8,4 +8,3 @@
 - [Developer Setup](Developer-Setup)
 - [Troubleshooting](Troubleshooting)
 - [Changelog](Changelog)
-- [Credits](Credits)
