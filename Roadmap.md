@@ -16,25 +16,39 @@ This page outlines planned features, improvements, and areas of development for 
 
 ### Backup
 
-- [ ] Optional compression (gzip or zstd) toggle
-- [ ] Include file size summary before starting backup
+- [ ] Optional compression logic for different compression levels (.tar.gz)
+- [ ] File size summary calculation & display logic (show/hide file size before backup)
+- [ ] Default backup location (persistence)
 
 ### Restore
 
-- [ ] Restore conflict resolution (overwrite/skip/rename options)
-- [ ] Show estimated total size of restore selection
+- [ ] Restore conflict resolution logic (handle Prompt, Overwrite, Skip, Rename on conflict)
+- [ ] Show estimated total size of restore selection logic (calculate and display)
 
 ### Templates
 
-- [ ] Autoload templates on launch
+- [ ] Autoload last used template at startup logic (load template automatically)
+
+### Logging / Updates
+
+- [ ] Enable verbose logging (debug output)
+- [ ] Check for updates at startup
+
+---
+
+> **Note:** UI/UX checkboxes below only mean the interface/control exists,
+> not that the feature works yet! See above for logic implementation status.
 
 ### UI/UX
 
+> This section tracks interface elements only.
+
 - [ ] New icon
-- [ ] Settings window where user can enable compression, set autoload template, etc.
-  - [ ] Default backup location selector
-  - [ ] Enable compression (.tar.gz)
-  - [ ] Compression level (`Fastest`, `Balanced`, `Maximum`)
+- [x] Settings tab.
+  - [x] Move template editing here
+  - [X] Default backup location selector
+  - [x] Enable compression (.tar.gz)
+  - [x] Compression level (`Fastest`, `Balanced`, `Maximum`)
   - [ ] File size summary toggle
   - [ ] Conflict resolution mode (`Prompt`, `Overwrite`, `Skip`, `Rename`)
   - [ ] Autoload last used template
