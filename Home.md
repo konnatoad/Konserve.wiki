@@ -9,6 +9,7 @@ Konserve creates portable `.tar` archives of selected folders and files and supp
 ## Table of Contents
 
 - [Using Konserve](./Using-Konserve)
+- [Settings](./Settings)
 - [Templates](./Templates)
 - [Backup Format](./Backup-Format)
 - [Restoration Logic](./Restoration-Logic)
