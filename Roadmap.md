@@ -50,7 +50,7 @@ This page outlines planned features, improvements, and areas of development for 
   - [x] Enable compression (.tar.gz)
   - [x] Compression level (`Fastest`, `Balanced`, `Maximum`)
   - [ ] File size summary toggle
-  - [ ] Conflict resolution mode (`Prompt`, `Overwrite`, `Skip`, `Rename`)
+  - [x] Conflict resolution mode (`Prompt`, `Overwrite`, `Skip`, `Rename`)
   - [ ] Autoload last used template
   - [ ] Enable verbose logging (debug output)
   - [ ] Check for updates at startup
