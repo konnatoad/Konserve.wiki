@@ -4,6 +4,32 @@ This page tracks all major changes and versions of Konserve using GitHub-native 
 
 ---
 
+## [v0.1.6] - 2025-07-30  
+[`dd65464`](https://github.com/konnatoad/Konserve/commit/dd65464)
+
+### Major Changes
+- **Project renamed:** from **KafkaBackup** to **Konserve**
+
+### Added
+- **Settings persistence:** Introduced `KonserveConfig` with save/load support  
+- **New Settings options (all WIP):**
+  - Compression toggle & level selection
+  - Conflict resolution mode (Prompt / Overwrite / Skip / Rename)
+  - Verbose logging
+  - Automatic updates on startup
+  - File size summary
+
+### Changed
+- Refactored helpers and restore logic with clearer comments and section dividers  
+- Reorganized `backup.rs` and `restore.rs` for better maintainability  
+- Improved readability in `main.rs` with logical UI section markers  
+- Whitespace cleanup across UI code
+
+### Version
+- Bumped version to **v0.1.6**
+
+---
+
 ## [v0.1.5b] - 2025-06-10  
 [`edf9475`](https://github.com/konnatoad/Konserve/commit/edf9475e1db7a8f380e774170cd4ea043af0e358)
 
