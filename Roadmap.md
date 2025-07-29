@@ -49,11 +49,11 @@ This page outlines planned features, improvements, and areas of development for 
   - [X] Default backup location selector
   - [x] Enable compression (.tar.gz)
   - [x] Compression level (`Fastest`, `Balanced`, `Maximum`)
-  - [ ] File size summary toggle
+  - [x] File size summary toggle
   - [x] Conflict resolution mode (`Prompt`, `Overwrite`, `Skip`, `Rename`)
   - [ ] Autoload last used template
-  - [ ] Enable verbose logging (debug output)
-  - [ ] Check for updates at startup
+  - [x] Enable verbose logging (debug output)
+  - [x] Check for updates at startup
 
 ### Technical
 
@@ -61,6 +61,7 @@ This page outlines planned features, improvements, and areas of development for 
 - [ ] Plugin support for custom backup logic (e.g. browser profiles, game configs)
 - [ ] Built-in updater (check for new GitHub releases)
 - [ ] Optimize backup/restore performance
+- [x] Add config support with auto load on startup
 
 ---
 
