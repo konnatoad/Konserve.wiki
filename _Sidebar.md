@@ -1,6 +1,7 @@
 # Konserve Docs
 
 - [Home](Home)
+- [Settings](Settings)
 - [Using Konserve](Using-Konserve)
 - [Templates](Templates)
 - [Backup Format](Backup-Format)
