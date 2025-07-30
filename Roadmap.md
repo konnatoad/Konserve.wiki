@@ -4,6 +4,46 @@ This page outlines planned features, improvements, and areas of development for 
 
 ---
 
+## Getting ready for v0.2.0 bump
+
+The **v0.2.0 release** is the first major milestone for Konserve.  
+This version focuses on adding real compression support and expanding platform compatibility.
+
+### What v0.2.0 Will Bring
+
+- **Zig-based `.tar.gz` compression**  
+  Real compression support written in Zig, with selectable levels (`Fast`, `Normal`, `Maximum`).
+
+- **Improved Linux support**  
+  Ensure backups and restores work smoothly on Linux systems, including path adjustments and file dialog stability.
+
+- **General polish**  
+  Stability improvements and minor UI refinements.
+
+### v0.2.0 Checklist
+
+- [ ] **Implement .tar.gz compression in Zig**
+  - [ ] Write compression logic in `main.zig`
+  - [ ] Expose via `konserve_compress` FFI
+  - [ ] Integrate with Rust `backup.rs`
+  - [ ] Add UI toggle for compression level
+
+- [ ] **Improve Linux support**
+  - [ ] Fix path adjustments for Linux home directories
+  - [ ] Test restore logic on Linux
+
+- [ ] **General polish**
+  - [ ] Add proper error messages for backup/restore failures
+  - [ ] Review UI spacing and labels for clarity
+  - [ ] Ensure GUI file pickers work reliably
+
+- [ ] **Docs**
+  - [ ] Add crate-level documentation (using `cargo doc`)
+  - [ ] Document core modules (`backup`, `restore`, `helpers`)
+  - [ ] Ensure public structs, enums, and functions are documented
+
+---
+
 ## Core Goals
 
 - Keep Konserve **simple**, **portable**, and **user-friendly**
