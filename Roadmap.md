@@ -33,7 +33,7 @@ This version focuses on adding real compression support and expanding platform c
   - [ ] Test restore logic on Linux
 
 - [ ] **General polish**
-  - [ ] Add proper error messages for backup/restore failures
+  - [x] Add proper error messages for backup/restore failures
   - [ ] Review UI spacing and labels for clarity
   - [ ] Ensure GUI file pickers work reliably
 
