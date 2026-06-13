@@ -71,7 +71,7 @@ This version focuses on adding real compression support and expanding platform c
 
 ### Logging / Updates
 
-- [ ] Enable verbose logging (debug output)
+- [x] Enable verbose logging (debug output)
 - [ ] Check for updates at startup
 
 ---
