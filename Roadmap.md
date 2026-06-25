@@ -4,15 +4,15 @@ This page outlines planned features, improvements, and areas of development for 
 
 ---
 
-## Getting ready for v0.2.0 bump
+## Getting ready for v0.2.0
 
-The **v0.2.0 release** is the first major milestone for Konserve.  
+The **v0.2.0 release** is the next major milestone for Konserve.  
 This version focuses on adding real compression support and expanding platform compatibility.
 
 ### What v0.2.0 Will Bring
 
-- **Zig-based `.tar.gz` compression**  
-  Real compression support written in Zig, with selectable levels (`Fast`, `Normal`, `Maximum`).
+- **`.tar.gz` compression**  
+  Selectable compression levels (`Fast`, `Normal`, `Maximum`).
 
 - **Improved Linux support**  
   Ensure backups and restores work smoothly on Linux systems, including path adjustments and file dialog stability.
@@ -22,10 +22,9 @@ This version focuses on adding real compression support and expanding platform c
 
 ### v0.2.0 Checklist
 
-- [ ] **Implement .tar.gz compression in Zig**
-  - [ ] Write compression logic in `main.zig`
-  - [ ] Expose via `konserve_compress` FFI
-  - [ ] Integrate with Rust `backup.rs`
+- [ ] **Implement .tar.gz compression**
+  - [ ] Write compression logic
+  - [ ] Integrate with `backup.rs`
   - [ ] Add UI toggle for compression level
 
 - [ ] **Improve Linux support**
@@ -34,13 +33,13 @@ This version focuses on adding real compression support and expanding platform c
 
 - [ ] **General polish**
   - [x] Add proper error messages for backup/restore failures
-  - [ ] Review UI spacing and labels for clarity
-  - [ ] Ensure GUI file pickers work reliably
+  - [x] Review UI spacing and labels for clarity
+  - [x] Ensure GUI file pickers work reliably
 
 - [ ] **Docs**
-  - [ ] Add crate-level documentation (using `cargo doc`)
-  - [ ] Document core modules (`backup`, `restore`, `helpers`)
-  - [ ] Ensure public structs, enums, and functions are documented
+  - [x] Add crate-level documentation (using `cargo doc`)
+  - [x] Document core modules (`backup`, `restore`, `helpers`)
+  - [x] Ensure public structs, enums, and functions are documented
 
 ---
 
@@ -56,52 +55,50 @@ This version focuses on adding real compression support and expanding platform c
 
 ### Backup
 
-- [ ] Optional compression logic for different compression levels (.tar.gz)
-- [ ] File size summary calculation & display logic (show/hide file size before backup)
-- [ ] Default backup location (persistence)
+- [ ] Optional compression (.tar.gz) with selectable levels
+- [ ] File size summary — show total size before backup
+- [x] Default backup location (persistence)
+- [x] Backup name modes (timestamp or fixed custom name)
 
 ### Restore
 
-- [ ] Restore conflict resolution logic (handle Prompt, Overwrite, Skip, Rename on conflict)
-- [ ] Show estimated total size of restore selection logic (calculate and display)
+- [x] Conflict resolution (Prompt, Overwrite, Skip, Rename)
+- [ ] Show estimated total size of restore selection
 
 ### Templates
 
-- [ ] Autoload last used template at startup logic (load template automatically)
+- [ ] Autoload last used template at startup
 
 ### Logging / Updates
 
-- [x] Enable verbose logging (debug output)
+- [x] Verbose logging (debug output to file)
+- [x] Crash logging (errors and panics logged to `konserve-crash.log`)
 - [ ] Check for updates at startup
 
 ---
 
-> **Note:** UI/UX checkboxes below only mean the interface/control exists,
-> not that the feature works yet! See above for logic implementation status.
+## UI/UX
 
-### UI/UX
+- [x] Settings tab
+  - [x] Default backup location selector
+  - [x] Backup name mode (timestamp / fixed name)
+  - [x] Conflict resolution mode (Prompt, Overwrite, Skip, Rename)
+  - [x] Save to exe directory toggle
+  - [x] Enable verbose logging
+  - [ ] File size summary toggle *(WIP — UI only)*
+  - [ ] Check for updates on startup *(WIP — UI only)*
+  - [ ] Autoload last used template *(WIP — UI only)*
 
-> This section tracks interface elements only.
+---
 
-- [ ] New icon
-- [x] Settings tab.
-  - [x] Move template editing here
-  - [X] Default backup location selector
-  - [x] Enable compression (.tar.gz)
-  - [x] Compression level (`Fastest`, `Balanced`, `Maximum`)
-  - [x] File size summary toggle
-  - [x] Conflict resolution mode (`Prompt`, `Overwrite`, `Skip`, `Rename`)
-  - [ ] Autoload last used template
-  - [x] Enable verbose logging (debug output)
-  - [x] Check for updates at startup
+## Technical
 
-### Technical
-
-- [ ] Cross-platform support (macOS/Linux) "fingers crossed i have motivation for this"
+- [ ] Cross-platform support (macOS/Linux)
 - [ ] Plugin support for custom backup logic (e.g. browser profiles, game configs)
 - [ ] Built-in updater (check for new GitHub releases)
-- [ ] Optimize backup/restore performance
-- [x] Add config support with auto load on startup
+- [x] Optimized release binary size
+- [x] Config support with auto load on startup
+- [x] App conflict detection (detects locked apps before backup)
 
 ---
 
@@ -113,9 +110,14 @@ This version focuses on adding real compression support and expanding platform c
 
 ## Recently Completed
 
+- [x] Conflict resolution on restore (Prompt, Overwrite, Skip, Rename)
+- [x] App conflict detection — prompt to close or skip locked apps before backup
+- [x] Crash logging and panic hook
+- [x] Verbose debug logging to file
+- [x] Status bar consistency fixes
+- [x] Backup name modes (timestamp / fixed name with overwrite prompt)
 - [x] Path auto-adjustment for user profile changes
 - [x] UUID mapping with fingerprint
 - [x] Tree-view UI for restore selection
 - [x] Template system for reusable backup sets
-- [x] Simple progression bar / loading spinner
-- [x] Lots more that i cba list here (:
+- [x] Progress bar and loading spinner

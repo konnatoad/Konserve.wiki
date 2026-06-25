@@ -1,6 +1,49 @@
 # Changelog
 
-This page tracks all major changes and versions of Konserve using GitHub-native commit linking.
+This page tracks all major changes and versions of Konserve.
+
+---
+
+## [v0.1.10] - Unreleased
+
+### Added
+- **Conflict resolution on restore** — fully implemented Prompt, Overwrite, Skip, and Rename modes
+- **App conflict detection** — detects apps that may lock files before backup (Discord, Steam, OBS, Spotify, Zen Browser); offers to close them or skip locked files
+- **Crash logging** — errors and panics are written to `konserve-crash.log` next to the exe; always on, no toggle required
+- **Verbose logging** — debug output now fully functional, writes timestamped entries to `konserve.log`
+
+### Fixed
+- Status bar now clears correctly when cancelling restore, switching tabs, or completing an archive open
+- Restore editor Cancel button now resets all state cleanly
+
+### Changed
+- Release binary size optimized (`opt-level = "z"`, `lto = true`, `codegen-units = 1`, `panic = "abort"`)
+- Dependencies bumped to latest compatible versions
+
+---
+
+## [v0.1.9] - 2026-06-22
+
+### Fixed
+- Window no longer touches screen edges (added margin)
+- Restore folder selection now restores all files when a top-level folder is selected
+- Warning shown when restoring untrusted archives
+- Resolved all Clippy warnings
+
+### Performance
+- Eliminated redundant archive passes and O(n×m) path matching during restore
+
+---
+
+## [v0.1.8] - 2026-06-10
+
+### Added
+- Timestamp format dropdown with 18 presets for backup naming
+- Fixed backup name mode — use a custom name with overwrite confirmation
+
+### Fixed
+- Default backup location layout
+- Allow switching back from fixed name to timestamp mode
 
 ---
 
@@ -11,22 +54,17 @@ This page tracks all major changes and versions of Konserve using GitHub-native 
 - **Project renamed:** from **KafkaBackup** to **Konserve**
 
 ### Added
-- **Settings persistence:** Introduced `KonserveConfig` with save/load support  
-- **New Settings options (all WIP):**
-  - Compression toggle & level selection
+- **Settings persistence:** Introduced `KonserveConfig` with save/load support
+- **New Settings options:**
   - Conflict resolution mode (Prompt / Overwrite / Skip / Rename)
   - Verbose logging
-  - Automatic updates on startup
-  - File size summary
+  - Automatic updates on startup *(WIP)*
+  - File size summary *(WIP)*
 
 ### Changed
-- Refactored helpers and restore logic with clearer comments and section dividers  
-- Reorganized `backup.rs` and `restore.rs` for better maintainability  
-- Improved readability in `main.rs` with logical UI section markers  
-- Whitespace cleanup across UI code
-
-### Version
-- Bumped version to **v0.1.6**
+- Refactored helpers and restore logic
+- Reorganized `backup.rs` and `restore.rs` for better maintainability
+- Improved readability in `main.rs`
 
 ---
 
@@ -34,8 +72,8 @@ This page tracks all major changes and versions of Konserve using GitHub-native 
 [`edf9475`](https://github.com/konnatoad/Konserve/commit/edf9475e1db7a8f380e774170cd4ea043af0e358)
 
 ### Changed
-- Progress UI now displays "Backing up..." or "Restoring..." using `.enumerate()`
-- Cleaned up progress bar logic and replaced `.and_then(|x| Ok(...))` with `.map(...)` (Clippy fix)
+- Progress UI now displays "Backing up..." or "Restoring..."
+- Cleaned up progress bar logic (Clippy fixes)
 
 ---
 
@@ -50,7 +88,6 @@ This page tracks all major changes and versions of Konserve using GitHub-native 
 
 ### Improved
 - Async restore prep to prevent UI freezes
-- Gated debug output behind `RUST_LOG=debug`
 - Clippy cleanup and improved error formatting
 
 ---
@@ -69,7 +106,6 @@ This page tracks all major changes and versions of Konserve using GitHub-native 
 ### Improved
 - Tar entries use UUID-based paths to avoid collisions
 - Correctly sets file metadata and checksums
-- Cleaner code structure and imports
 
 ---
 
@@ -124,4 +160,3 @@ This page tracks all major changes and versions of Konserve using GitHub-native 
 - Backup/restore with `fingerprint.txt`
 - GUI via `eframe`
 - Basic path mapping with UUIDs
-

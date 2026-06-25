@@ -24,10 +24,13 @@ Konserve creates portable `.tar` archives of selected folders and files and supp
 
 - Select files/folders using the GUI
 - Backups are saved as `.tar` archives with UUID mapping
-- `fingerprint.txt` maps original paths to UUIDs
+- `fingerprint.txt` maps original paths to UUIDs inside each archive
 - Restores support partial selection using a collapsible folder tree
-- Templates can be saved, loaded, and edited
-- Logs are printed via `println!()` (only visible if console output is enabled)
+- **Conflict resolution** — choose how to handle existing files on restore (Prompt, Overwrite, Skip, Rename)
+- **App conflict detection** — Konserve detects apps that may lock files and offers to close them before backing up
+- Templates can be saved, loaded, and edited for recurring backups
+- **Verbose logging** writes debug output to `konserve.log` when enabled
+- **Crash logging** writes errors and panics to `konserve-crash.log` next to the exe (always active)
 
 ---
 

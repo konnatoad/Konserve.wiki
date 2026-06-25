@@ -1,88 +1,80 @@
 # Settings
 
-The **Settings** tab in Konserve lets you customize the app’s backup and restore behavior for a streamlined experience.
-**Some settings are marked as WIP (Work In Progress)**—these options appear in the interface but do not yet affect backup/restore behavior.
-See the [Roadmap](./Roadmap) for up-to-date implementation status.
+The **Settings** tab in Konserve lets you customize backup and restore behavior.  
+Settings that are still planned but not yet functional are marked **(WIP)**.
+
+See the [Roadmap](./Roadmap) for implementation status.
 
 ---
 
-## Available Settings
+## Logging
 
-### Default Backup Location  **(WIP)**
+### Verbose Logging
 
-Choose a folder to use as the default destination for new backups.
-*Currently UI-only does not yet save or use your selection for backups.*
+Turn on detailed debug output for troubleshooting.  
+When enabled, a `konserve.log` file is written next to your config directory.  
+An **Open Log** button appears to open the log location directly.
 
----
-
-### Enable Compression (.tar.gz) **(WIP)**
-
-Toggle whether new backups are compressed using gzip.
-When enabled, backups are stored as `.tar.gz` files for reduced disk usage.
-
-*Note: Compression may slow down the backup process.*
+> Crash and error logs are always written to `konserve-crash.log` next to the exe, regardless of this setting.
 
 ---
 
-### Compression Level **(WIP)**
+### Check for Updates on Startup **(WIP)**
 
-Select the desired compression level for new backups:
-
-- **Fastest**: Quick backups, larger files
-- **Balanced**: Moderate speed and size
-- **Maximum**: Smallest files, slowest backup
-
-*Note: Compression level selection is UI-only until logic is fully implemented. See the Roadmap for status.*
+Automatically check for new Konserve versions when the app starts.  
+*Not yet implemented.*
 
 ---
 
-### File Size Summary  **(WIP)**
+### File Size Summary **(WIP)**
 
-Show (or hide) an estimated total size of your selection before backup starts.
-*Currently UI-only actual file size calculation is planned but not yet active.*
-
----
-
-### Conflict Resolution Mode  **(WIP)**
-
-Choose how Konserve handles existing files when restoring:
-
-- **Prompt**: Ask each time a conflict is found
-- **Overwrite**: Always overwrite existing files
-- **Skip**: Never overwrite, skip files that already exist
-- **Rename**: Restore and rename files to avoid conflict
-
-*Currently UI-only logic for handling conflicts is in development.*
+Show an estimated total size of your selection before backup starts.  
+*Not yet implemented.*
 
 ---
 
-### Autoload Last Used Template  **(WIP)**
+## Conflict Resolution
 
-Enable to have Konserve automatically load the most recently used template at startup.
-*Currently UI-only autoload functionality is planned.*
+### Enable Conflict Resolution
+
+Choose how Konserve handles existing files when restoring a backup.  
+When disabled, existing files are always overwritten (default behavior).
+
+When enabled, select one of the following modes:
+
+| Mode | Behavior |
+|------|----------|
+| **Prompt** | Ask for each conflicting file during restore |
+| **Overwrite** | Always overwrite existing files |
+| **Skip** | Leave existing files unchanged, skip the restore for that file |
+| **Rename** | Restore the file with a new name (e.g. `file_1.txt`) to avoid overwriting |
 
 ---
 
-### Enable Verbose Logging  **(WIP)**
+## Backup Location & Naming
 
-Turn on detailed debug output for troubleshooting or support.
-*Currently UI-only actual verbose logging is not yet implemented.*
+### Default Backup Location
 
----
+Set a folder to use as the default destination for new backups.  
+When set, Konserve pre-selects this directory in the backup dialog.
 
-### Check for Updates at Startup  **(WIP)**
+### Save Backups to Exe Directory
 
-Automatically check for new Konserve versions when the app starts.
-*Currently UI-only update checking logic is not yet active.*
+When enabled, backups are always saved to the folder containing the Konserve executable, skipping the directory picker entirely.
+
+### Backup Name Mode
+
+Controls how the backup filename is generated:
+
+- **Timestamp** — generates a name like `backup_2025-06-10_12-00-00.tar` (default)
+- **Fixed name** — use a custom name you set; you'll be prompted before overwriting an existing file
 
 ---
 
 ## Notes
 
-- **Settings marked as WIP are not functional yet.**
-  They may be enabled/disabled in the UI, but do not yet affect backup or restore operations.
-- See the [Roadmap](./Roadmap) for details on UI vs. logic implementation status.
-- Settings are stored per-user and persist between sessions (once implemented).
+- Settings persist between sessions and are stored in your user config directory.
+- See the [Roadmap](./Roadmap) for details on planned vs. implemented features.
 
 ---
 
