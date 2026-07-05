@@ -4,7 +4,36 @@ This page tracks all major changes and versions of Konserve.
 
 ---
 
-## [v0.1.10] - Unreleased
+## [v0.1.11] - 2026-07-01
+
+### Added
+- Dropping a file/folder onto the dropzone now fills the path field directly
+- Dropzone highlights while hovering a dragged file/folder
+- Template saving/loading now reads and writes next to the exe instead of appdata
+- App conflict scan now only prompts for apps actually locking the backup path, using restart manager lock detection
+
+### Fixed
+- Settings save failures now show an error instead of failing silently
+- File dialogs default to the exe root
+- Relaunch no longer hangs on `relaunch_rx`, and only relaunches apps that were actually killed
+- Deduplicated sub-processes in app conflict detection
+- Replaced `wmic` process killing with PowerShell, with a relaunch prompt afterward
+- Crash log is only created on first write instead of at startup
+
+### Changed
+- Config saving moved from appdata to exe root
+- Restart/relaunch status routed through a poison-safe `set_status` helper; relaunch failures now surface to the user
+- Backup no longer panics on a `strip_prefix` mismatch; fingerprint unwrap made safe
+- Crash dump output split from the crash log
+- Locked file metadata reads are now skipped instead of failing
+- `eframe` bumped to 0.35.0; dependencies and `Cargo.lock` now tracked for reproducible CI builds
+
+### Performance
+- Reduced allocations, repaint rate, and tar I/O calls during restore
+
+---
+
+## [v0.1.10] - 2026-06-25
 
 ### Added
 - **Conflict resolution on restore** — fully implemented Prompt, Overwrite, Skip, and Rename modes
