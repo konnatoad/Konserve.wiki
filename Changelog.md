@@ -2,6 +2,16 @@
 
 This page tracks all major changes and versions of Konserve.
 
+## [v0.1.13 - 2026-xx-xx TBA
+
+### Added
+
+- TBA
+
+### Fixed
+
+- TBA
+
 ---
 
 ## [v0.1.12] - 2026-07-22
